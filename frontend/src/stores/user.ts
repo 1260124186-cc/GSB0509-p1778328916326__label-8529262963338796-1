@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import type { User, LoginParams } from '@/types/user'
 import { authApi } from '@/api/auth'
-import { storage, TOKEN_KEY, USER_INFO_KEY } from '@/utils/storage'
+import { storage, TOKEN_KEY, USER_INFO_KEY, REMEMBER_ME_KEY } from '@/utils/storage'
 
 export const useUserStore = defineStore('user', () => {
   // State
@@ -30,10 +30,12 @@ export const useUserStore = defineStore('user', () => {
 
   const login = async (loginParams: LoginParams) => {
     try {
-      // Mock login for demo - replace with actual API call
-      // const response = await authApi.login(loginParams)
-      
-      // Mock response
+      if (loginParams.remember) {
+        storage.set(REMEMBER_ME_KEY, { username: loginParams.username })
+      } else {
+        storage.remove(REMEMBER_ME_KEY)
+      }
+
       const mockToken = 'mock-token-' + Date.now()
       const mockUser: User = {
         id: 1,
@@ -46,7 +48,7 @@ export const useUserStore = defineStore('user', () => {
 
       setToken(mockToken)
       setUserInfo(mockUser)
-      
+
       ElMessage.success('登录成功')
       return true
     } catch (error) {
