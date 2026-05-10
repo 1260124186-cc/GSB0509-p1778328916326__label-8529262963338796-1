@@ -1,0 +1,69 @@
+/* Element Plus Theme Customization */
+
+/* Override primary color if needed */
+:root {
+  --el-color-primary: #409eff;
+}
+
+/* Custom scrollbar for Element Plus components */
+.el-scrollbar__wrap {
+  overflow-x: hidden;
+}
+
+/* Table customization */
+.el-table {
+  font-size: var(--font-size-base);
+}
+
+.el-table th {
+  background-color: var(--color-bg-page);
+  font-weight: 600;
+}
+
+/* Form customization */
+.el-form-item {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Card customization */
+.el-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Menu customization */
+.el-menu {
+  border-right: none;
+}
+
+.el-menu-item:hover,
+.el-sub-menu__title:hover {
+  background-color: var(--color-primary-lighter) !important;
+}
+
+.el-menu-item.is-active {
+  background-color: var(--color-primary-light) !important;
+  color: #fff !important;
+}
+
+/* Button customization */
+.el-button {
+  font-weight: 500;
+  transition: all var(--transition-base);
+}
+
+/* Dialog customization */
+.el-dialog {
+  border-radius: var(--radius-lg);
+}
+
+/* Message customization */
+.el-message {
+  min-width: 300px;
+  border-radius: var(--radius-lg);
+}
+
+/* Loading customization */
+.el-loading-mask {
+  background-color: rgba(255, 255, 255, 0.8);
+}

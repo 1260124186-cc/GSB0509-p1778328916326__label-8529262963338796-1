@@ -1,0 +1,9 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "7080:80"
+    container_name: ssp-frontend
+    restart: unless-stopped
