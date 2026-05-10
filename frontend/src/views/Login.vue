@@ -64,13 +64,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { User, Lock } from '@element-plus/icons-vue'
 import { type FormInstance, ElMessage } from 'element-plus'
 import LoginLayout from '@/layouts/LoginLayout.vue'
 import { useUserStore } from '@/stores/user'
 import { formRules } from '@/utils/validate'
+import { storage, REMEMBER_ME_KEY } from '@/utils/storage'
 
 const router = useRouter()
 const route = useRoute()
@@ -83,9 +84,17 @@ const loginFormRef = ref<FormInstance>()
 const loading = ref(false)
 
 const loginForm = reactive({
-  username: 'admin',
-  password: 'password123',
-  remember: true
+  username: '',
+  password: '',
+  remember: false
+})
+
+onMounted(() => {
+  const remembered = storage.get<{ username: string }>(REMEMBER_ME_KEY)
+  if (remembered) {
+    loginForm.username = remembered.username
+    loginForm.remember = true
+  }
 })
 
 const handleLogin = async () => {
@@ -200,7 +209,7 @@ const handleRegister = () => {
   .login-box {
     padding: 30px 20px;
   }
-  
+
   .title {
     font-size: 24px;
   }
