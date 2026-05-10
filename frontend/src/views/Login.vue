@@ -39,16 +39,13 @@
 
           <div class="login-options">
             <el-checkbox v-model="loginForm.remember">记住我</el-checkbox>
-            <el-link type="primary" :underline="false" @click="handleForgotPassword">忘记密码？</el-link>
+            <el-link type="primary" :underline="false" @click="handleForgotPassword"
+              >忘记密码？</el-link
+            >
           </div>
 
           <el-form-item>
-            <el-button
-              type="primary"
-              :loading="loading"
-              class="login-button"
-              @click="handleLogin"
-            >
+            <el-button type="primary" :loading="loading" class="login-button" @click="handleLogin">
               登 录
             </el-button>
           </el-form-item>
@@ -64,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { User, Lock } from '@element-plus/icons-vue'
 import { type FormInstance, ElMessage } from 'element-plus'
@@ -83,15 +80,23 @@ const loginFormRef = ref<FormInstance>()
 const loading = ref(false)
 
 const loginForm = reactive({
-  username: 'admin',
-  password: 'password123',
-  remember: true
+  username: '',
+  password: '',
+  remember: false
+})
+
+onMounted(() => {
+  const rememberedUsername = userStore.getRememberedUsername()
+  if (rememberedUsername) {
+    loginForm.username = rememberedUsername
+    loginForm.remember = userStore.isRememberMeEnabled()
+  }
 })
 
 const handleLogin = async () => {
   if (!loginFormRef.value) return
 
-  await loginFormRef.value.validate(async (valid) => {
+  await loginFormRef.value.validate(async valid => {
     if (valid) {
       loading.value = true
       try {
@@ -153,7 +158,7 @@ const handleRegister = () => {
   width: 64px;
   height: 64px;
   margin-bottom: 16px;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
 }
 
 .title {
@@ -200,7 +205,7 @@ const handleRegister = () => {
   .login-box {
     padding: 30px 20px;
   }
-  
+
   .title {
     font-size: 24px;
   }

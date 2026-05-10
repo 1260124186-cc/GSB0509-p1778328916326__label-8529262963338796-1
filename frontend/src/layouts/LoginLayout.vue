@@ -28,7 +28,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: 
+  background:
     radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
     radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
   z-index: 0;
