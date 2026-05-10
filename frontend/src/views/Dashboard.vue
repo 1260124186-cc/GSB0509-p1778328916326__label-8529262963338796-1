@@ -17,7 +17,9 @@
             <div class="chart-placeholder flex-center rounded-lg p-xl">
               <el-empty description="ECharts 组件占位符">
                 <p class="mt-md text-secondary">在此处集成 ECharts 以展示业务数据趋势。</p>
-                <el-button type="primary" class="mt-md" @click="installECharts">安装 ECharts</el-button>
+                <el-button type="primary" class="mt-md" @click="installECharts"
+                  >安装 ECharts</el-button
+                >
               </el-empty>
             </div>
           </el-card>

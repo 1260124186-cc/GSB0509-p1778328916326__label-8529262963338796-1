@@ -15,7 +15,7 @@ const request: AxiosInstance = axios.create({
 
 // Request interceptor
 request.interceptors.request.use(
-  (config) => {
+  config => {
     // Add token to headers
     const token = storage.get<string>(TOKEN_KEY)
     if (token && config.headers) {

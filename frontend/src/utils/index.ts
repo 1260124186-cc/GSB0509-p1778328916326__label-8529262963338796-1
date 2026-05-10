@@ -4,7 +4,10 @@ export * from './validate'
 /**
  * Format date
  */
-export const formatDate = (date: Date | string | number, format = 'YYYY-MM-DD HH:mm:ss'): string => {
+export const formatDate = (
+  date: Date | string | number,
+  format = 'YYYY-MM-DD HH:mm:ss'
+): string => {
   const d = new Date(date)
   const year = d.getFullYear()
   const month = String(d.getMonth() + 1).padStart(2, '0')

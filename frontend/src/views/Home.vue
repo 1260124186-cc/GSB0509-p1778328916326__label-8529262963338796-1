@@ -72,7 +72,12 @@
               <span>快速开始</span>
             </template>
             <div class="quick-links">
-              <div v-for="link in quickLinks" :key="link.name" class="link-item p-sm rounded-md mb-sm" @click="handleQuickLink(link.name)">
+              <div
+                v-for="link in quickLinks"
+                :key="link.name"
+                class="link-item p-sm rounded-md mb-sm"
+                @click="handleQuickLink(link.name)"
+              >
                 <div class="flex-center icon-bg" :style="{ backgroundColor: link.color }">
                   <el-icon color="#fff"><component :is="link.icon" /></el-icon>
                 </div>
@@ -96,10 +101,42 @@ import { ElMessage } from 'element-plus'
 const userStore = useUserStore()
 
 const stats = ref([
-  { title: '总访问量', value: '25,690', icon: 'View', iconColor: '#409eff', bgColor: '#ecf5ff', trend: '12%', trendType: 'up' },
-  { title: '新增用户', value: '1,280', icon: 'User', iconColor: '#67c23a', bgColor: '#f0f9eb', trend: '5%', trendType: 'up' },
-  { title: '活跃率', value: '89.2%', icon: 'TrendCharts', iconColor: '#e6a23c', bgColor: '#fdf6ec', trend: '2%', trendType: 'down' },
-  { title: '告警数', value: '12', icon: 'Warning', iconColor: '#f56c6c', bgColor: '#fef0f0', trend: '0%', trendType: 'none' }
+  {
+    title: '总访问量',
+    value: '25,690',
+    icon: 'View',
+    iconColor: '#409eff',
+    bgColor: '#ecf5ff',
+    trend: '12%',
+    trendType: 'up'
+  },
+  {
+    title: '新增用户',
+    value: '1,280',
+    icon: 'User',
+    iconColor: '#67c23a',
+    bgColor: '#f0f9eb',
+    trend: '5%',
+    trendType: 'up'
+  },
+  {
+    title: '活跃率',
+    value: '89.2%',
+    icon: 'TrendCharts',
+    iconColor: '#e6a23c',
+    bgColor: '#fdf6ec',
+    trend: '2%',
+    trendType: 'down'
+  },
+  {
+    title: '告警数',
+    value: '12',
+    icon: 'Warning',
+    iconColor: '#f56c6c',
+    bgColor: '#fef0f0',
+    trend: '0%',
+    trendType: 'none'
+  }
 ])
 
 const activities = ref([
@@ -195,8 +232,12 @@ const handleQuickLink = (name: string) => {
   gap: 2px;
 }
 
-.trend.up { color: var(--el-color-success); }
-.trend.down { color: var(--el-color-danger); }
+.trend.up {
+  color: var(--el-color-success);
+}
+.trend.down {
+  color: var(--el-color-danger);
+}
 
 .period {
   color: var(--color-text-secondary);
