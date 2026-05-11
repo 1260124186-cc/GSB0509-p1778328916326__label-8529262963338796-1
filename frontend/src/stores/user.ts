@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import type { User, LoginParams } from '@/types/user'
 import { authApi } from '@/api/auth'
-import { storage, TOKEN_KEY, USER_INFO_KEY } from '@/utils/storage'
+import { storage, TOKEN_KEY, USER_INFO_KEY, REMEMBER_ME_KEY, REMEMBERED_USERNAME_KEY, REMEMBERED_PASSWORD_KEY } from '@/utils/storage'
 
 export const useUserStore = defineStore('user', () => {
   // State
@@ -28,11 +28,30 @@ export const useUserStore = defineStore('user', () => {
     storage.set(USER_INFO_KEY, info)
   }
 
+  const saveRememberedCredentials = (username: string, password: string) => {
+    storage.set(REMEMBER_ME_KEY, true)
+    storage.set(REMEMBERED_USERNAME_KEY, username)
+    storage.set(REMEMBERED_PASSWORD_KEY, password)
+  }
+
+  const clearRememberedCredentials = () => {
+    storage.remove(REMEMBER_ME_KEY)
+    storage.remove(REMEMBERED_USERNAME_KEY)
+    storage.remove(REMEMBERED_PASSWORD_KEY)
+  }
+
+  const getRememberedCredentials = () => {
+    const remember = storage.get<boolean>(REMEMBER_ME_KEY)
+    const username = storage.get<string>(REMEMBERED_USERNAME_KEY) || ''
+    const password = storage.get<string>(REMEMBERED_PASSWORD_KEY) || ''
+    return { remember: !!remember, username, password }
+  }
+
   const login = async (loginParams: LoginParams) => {
     try {
       // Mock login for demo - replace with actual API call
       // const response = await authApi.login(loginParams)
-      
+
       // Mock response
       const mockToken = 'mock-token-' + Date.now()
       const mockUser: User = {
@@ -46,7 +65,13 @@ export const useUserStore = defineStore('user', () => {
 
       setToken(mockToken)
       setUserInfo(mockUser)
-      
+
+      if (loginParams.remember) {
+        saveRememberedCredentials(loginParams.username, loginParams.password)
+      } else {
+        clearRememberedCredentials()
+      }
+
       ElMessage.success('登录成功')
       return true
     } catch (error) {
@@ -92,6 +117,8 @@ export const useUserStore = defineStore('user', () => {
     setUserInfo,
     login,
     logout,
-    getUserInfo
+    getUserInfo,
+    getRememberedCredentials,
+    clearRememberedCredentials
   }
 })

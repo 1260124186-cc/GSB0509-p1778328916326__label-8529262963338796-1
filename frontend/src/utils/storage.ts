@@ -61,3 +61,5 @@ export const storage = {
 export const TOKEN_KEY = 'token'
 export const USER_INFO_KEY = 'user_info'
 export const REMEMBER_ME_KEY = 'remember_me'
+export const REMEMBERED_USERNAME_KEY = 'remembered_username'
+export const REMEMBERED_PASSWORD_KEY = 'remembered_password'
