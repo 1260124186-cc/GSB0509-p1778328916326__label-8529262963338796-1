@@ -64,7 +64,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { User, Lock } from '@element-plus/icons-vue'
 import { type FormInstance, ElMessage } from 'element-plus'
@@ -83,9 +83,18 @@ const loginFormRef = ref<FormInstance>()
 const loading = ref(false)
 
 const loginForm = reactive({
-  username: 'admin',
-  password: 'password123',
-  remember: true
+  username: '',
+  password: '',
+  remember: false
+})
+
+onMounted(() => {
+  const remembered = userStore.getRememberedCredentials()
+  if (remembered.remember) {
+    loginForm.username = remembered.username
+    loginForm.password = remembered.password
+    loginForm.remember = true
+  }
 })
 
 const handleLogin = async () => {
@@ -200,7 +209,7 @@ const handleRegister = () => {
   .login-box {
     padding: 30px 20px;
   }
-  
+
   .title {
     font-size: 24px;
   }
